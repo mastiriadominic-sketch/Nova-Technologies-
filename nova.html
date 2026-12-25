@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Technologies</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:80px}
+h1{color:#00ff66;text-align:center}
+.card{background:#111;border:1px solid #00ff66;border-radius:16px;padding:16px;margin:12px}
+button{background:#00ff66;border:0;padding:12px;border-radius:12px;font-weight:bold;width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #00ff66}
+.page{display:none}.active{display:block}
+input{width:90%;padding:12px;border-radius:12px;margin:10px}
+</style></head><body>
+
+<div id="home" class="page active">
+<h1>🧬 Nova Technologies</h1>
+<div class="card">💻 <b>Nova Cyber Technologies</b><p>Computer, software, security</p><button onclick="show('services')">Book Service</button></div>
+<div class="card">🤖 <b>Nova Butler AI</b><p>I am inbuilt, tap Butler below</p></div>
+<div class="card">🔔 Notifications <b>3</b> 📳</div>
+</div>
+
+<div id="services" class="page"><h1>Services</h1>
+<div class="card">💻 Cyber Service <button>Book on WhatsApp</button></div>
+<div class="card">📱 Phone Repair <button>Book</button></div></div>
+
+<div id="butler" class="page"><h1>🤖 Nova Butler AI</h1>
+<div class="card" id="chat">Butler: Hello, I am Nova Butler. Ask me.</div>
+<input id="msg" placeholder="Type here..."><button onclick="ask()">Send</button></div>
+
+<div id="shop" class="page"><h1>Nova Shop</h1><div class="card">💻 Laptop - ZMW 5,500 <button>Buy</button></div></div>
+<div id="profile" class="page"><h1>Profile</h1><div class="card">🌙 Dark Mode: ON<br>📳 Notifications: ON</div></div>
+
+<nav>
+<span onclick="show('home')">🏠<br>Home</span>
+<span onclick="show('services')">🛠<br>Services</span>
+<span onclick="show('butler')">🤖<br>Butler</span>
+<span onclick="show('shop')">🛒<br>Shop</span>
+<span onclick="show('profile')">👤<br>Profile</span>
+</nav>
+<script>
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function ask(){let m=document.getElementById('msg').value;document.getElementById('chat').innerHTML+='<p>You: '+m+'</p><p>Butler: Okay plainly 🧬 I will help with '+m+'</p>'}
+</script></body></html>
