@@ -1,41 +1,88 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nova Technologies</title>
 <style>
-body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:80px}
-h1{color:#00ff66;text-align:center}
-.card{background:#111;border:1px solid #00ff66;border-radius:16px;padding:16px;margin:12px}
-button{background:#00ff66;border:0;padding:12px;border-radius:12px;font-weight:bold;width:100%}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #00ff66}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;padding:16px 16px 95px}
+.logo{font-size:28px;font-weight:bold}.logo span{color:#8aff00}
+.small{color:#aaa}.green{color:#8aff00}
+.search{background:#151515;border:1px solid #333;border-radius:16px;padding:15px;color:#aaa;margin:15px 0}
+.hero{background:linear-gradient(135deg,#102b00,#000);border:1px solid #8aff00;border-radius:24px;padding:20px;overflow:hidden}
+.hero img{width:100%;height:180px;object-fit:cover;border-radius:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#111;border:1px solid #2a2a2a;border-radius:20px;padding:16px;margin:12px 0}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:14px}
+button{background:#8aff00;color:#000;border:0;padding:13px 18px;border-radius:14px;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #8aff00;text-align:center;font-size:13px}
 .page{display:none}.active{display:block}
-input{width:90%;padding:12px;border-radius:12px;margin:10px}
+.bubble{background:#1c1c1c;padding:13px;border-radius:18px;margin:10px 0;max-width:85%}
+.me{background:#8aff00;color:#000;margin-left:auto}
+.row{display:flex;gap:8px;position:sticky;bottom:85px}
+input{flex:1;padding:15px;border-radius:16px;border:1px solid #8aff00;background:#111;color:#fff}
 </style></head><body>
 
 <div id="home" class="page active">
-<h1>🧬 Nova Technologies</h1>
-<div class="card">💻 <b>Nova Cyber Technologies</b><p>Computer, software, security</p><button onclick="show('services')">Book Service</button></div>
-<div class="card">🤖 <b>Nova Butler AI</b><p>I am inbuilt, tap Butler below</p></div>
-<div class="card">🔔 Notifications <b>3</b> 📳</div>
+<div class="logo"><span>N</span> Nova <span>Technologies</span> 🔔3</div>
+<p class="small">Welcome back,</p><h1>Future Innovator 👋</h1>
+<div class="search">🔍 Search services, products...</div>
+<div class="hero"><p class="green">NOVA CYBER</p><h2>Nova Cyber</h2>
+<p>Next-gen cybersecurity for a safer digital future.</p>
+<img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800">
+<br><br><button onclick="show('services')">Explore Now →</button></div>
+<h3>Our Services</h3>
+<div class="grid">
+<div class="card" onclick="show('services')">🛡️<h3>Services</h3><p class="small">Solutions</p></div>
+<div class="card" onclick="show('shop')">🛍️<h3>Shop</h3><p class="small">Gadgets & Gear</p></div>
+<div class="card">🎓<h3>Academy</h3><p class="small">Learn & Grow</p></div>
+<div class="card">💻<h3>Cyber</h3><p class="small">Protection</p></div>
+</div>
+<h3>Featured</h3>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"><h4>AI Workstation Pro</h4><p class="green">From $1,499</p></div>
+<div class="card" onclick="show('butler')"><h1>🤖</h1><h4>Nova Butler</h4><p class="green">AI Assistant</p></div>
+</div></div>
+
+<div id="services" class="page"><div class="logo"><span>N</span> NOVA</div><h1>Services</h1>
+<div class="card">💻 <b>Nova Cyber</b> ⭐4.9<p class="small">Diagnostics, upgrades, data recovery</p><h3 class="green">From $49</h3><button>Book →</button></div>
+<div class="card">📱 <b>Phone Repair</b> ⭐4.8<p class="small">Screen, battery, charging</p><h3 class="green">From $29</h3><button>Book →</button></div>
+<div class="card">🛡️ <b>Security</b> ⭐5.0<p class="small">Antivirus, firewall, protection</p><h3 class="green">From $59</h3><button>Book →</button></div></div>
+
+<div id="butler" class="page">
+<div class="logo"><span>N</span> Nova Butler AI</div><p class="green">● Online • Always here for you</p>
+<div id="chat"><div class="bubble">🤖 Hello, I'm Nova Butler, your personal AI. Ask me anything.</div></div>
+<div class="row"><input id="msg" placeholder="Ask Nova anything..."><button onclick="ask()">Send</button></div>
 </div>
 
-<div id="services" class="page"><h1>Services</h1>
-<div class="card">💻 Cyber Service <button>Book on WhatsApp</button></div>
-<div class="card">📱 Phone Repair <button>Book</button></div></div>
+<div id="shop" class="page"><div class="logo"><span>N</span> Nova <span>Shop</span> 🛒3</div>
+<p class="small">Tech for Everyone 📍 Zambia</p>
+<div class="hero"><h2>Latest Tech.<br><span class="green">Best Prices.</span></h2><button>Shop Now</button></div>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"><h4>Samsung Galaxy A55</h4><p class="green">K8,499</p><button>+</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"><h4>HP Pavilion 15</h4><p class="green">K14,999</p><button>+</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"><h4>Oraimo FreePods</h4><p class="green">K749</p><button>+</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600"><h4>Smart Watch</h4><p class="green">K1,299</p><button>+</button></div>
+</div></div>
 
-<div id="butler" class="page"><h1>🤖 Nova Butler AI</h1>
-<div class="card" id="chat">Butler: Hello, I am Nova Butler. Ask me.</div>
-<input id="msg" placeholder="Type here..."><button onclick="ask()">Send</button></div>
-
-<div id="shop" class="page"><h1>Nova Shop</h1><div class="card">💻 Laptop - ZMW 5,500 <button>Buy</button></div></div>
-<div id="profile" class="page"><h1>Profile</h1><div class="card">🌙 Dark Mode: ON<br>📳 Notifications: ON</div></div>
+<div id="profile" class="page"><h1>Profile</h1>
+<div class="card">👤 Future Innovator<br><br>🌙 Dark Mode: ON<br><br>📳 Notifications: ON<br><br>🤖 Nova Butler AI: Online</div></div>
 
 <nav>
 <span onclick="show('home')">🏠<br>Home</span>
-<span onclick="show('services')">🛠<br>Services</span>
+<span onclick="show('services')">▦<br>Services</span>
 <span onclick="show('butler')">🤖<br>Butler</span>
 <span onclick="show('shop')">🛒<br>Shop</span>
 <span onclick="show('profile')">👤<br>Profile</span>
 </nav>
+
 <script>
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function ask(){let m=document.getElementById('msg').value;document.getElementById('chat').innerHTML+='<p>You: '+m+'</p><p>Butler: Okay plainly 🧬 I will help with '+m+'</p>'}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+async function ask(){
+let box=document.getElementById('msg'),m=box.value.trim();if(!m)return;box.value='';
+let chat=document.getElementById('chat');
+chat.innerHTML+='<div class="bubble me">'+m+'</div><div class="bubble" id="wait">🤖 Nova is thinking...</div>';
+try{
+let prompt="You are Nova Butler AI from Nova Technologies in Zambia. Be friendly, smart and helpful like Gemini. Answer: "+m;
+let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
+let t=await r.text();
+document.getElementById('wait').innerText="🤖 "+t;
+}catch(e){document.getElementById('wait').innerText="🤖 Sorry, check internet and ask again."}
+window.scrollTo(0,document.body.scrollHeight)}
 </script></body></html>
